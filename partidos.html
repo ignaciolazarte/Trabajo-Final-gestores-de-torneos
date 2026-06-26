@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Torneo UTN - Fixture y Tablas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="./js/partidos.js" defer></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-shell">
+    <main class="container-fluid px-4 py-3">
+        <nav class="navbar mb-4 px-3 rounded shadow-sm">
+            <div class="navbar-nav d-flex flex-row gap-3">
+                <a class="nav-link" href="principal.html">Inicio</a>
+                <a class="nav-link" href="equipos.html">Equipos</a>
+                <a class="nav-link" href="jugadores.html">Jugadores</a>
+                <a class="nav-link active fw-bold" href="partidos.html">Partidos</a>
+            </div>
+        </nav>
+
+        <section class="mb-5">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="fs-4 fw-bold mb-0">Fixture</h3>
+                <button class="btn btn-light fw-bold text-uppercase" id="btn-nuevo-partido">+ Nuevo Partido</button>
+            </div>
+
+            <div id="contenedor-formulario-partido" class="panel-formulario p-4 rounded mb-4 d-none">
+                <h6 class="fw-bold mb-3">Nuevo Partido</h6>
+                <input type="hidden" id="partido-id-editar" value="">
+                <div class="row g-2 align-items-end text-secondary small fw-bold">
+                    <div class="col-md-2">
+                        <label class="form-label mb-1">LOCAL</label>
+                        <select id="partido-local" class="form-select form-select-sm bg-white text-dark border-secondary"></select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label mb-1">VISITANTE</label>
+                        <select id="partido-visitante" class="form-select form-select-sm bg-white text-dark border-secondary"></select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label mb-1">FECHA</label>
+                        <input type="date" id="partido-fecha" class="form-control form-control-sm bg-white text-dark border-secondary">
+                    </div>
+                    <div class="col-md-1">
+                        <label class="form-label mb-1">GOLES L</label>
+                        <input type="number" id="partido-goles-l" class="form-control form-control-sm bg-white text-dark text-center border-secondary" value="0">
+                    </div>
+                    <div class="col-md-1">
+                        <label class="form-label mb-1">GOLES V</label>
+                        <input type="number" id="partido-goles-v" class="form-control form-control-sm bg-white text-dark text-center border-secondary" value="0">
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label mb-1">ESTADO</label>
+                        <select id="partido-estado" class="form-select form-select-sm bg-white text-dark border-secondary">
+                            <option value="Pendiente">Pendiente</option>
+                            <option value="Finalizado">Finalizado</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 d-flex gap-2">
+                        <button id="btn-guardar-partido" class="btn btn-sm btn-primary w-50 fw-bold">Guardar</button>
+                        <button id="btn-cancelar-partido" class="btn btn-sm btn-outline-secondary w-50 fw-bold">Cancelar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-responsive card p-3 rounded border mb-5">
+                <table class="table table-hover m-0 align-middle text-center fixture-table">
+                    <thead>
+                        <tr class="text-uppercase text-muted">
+                            <th scope="col" class="w-fix-num">#</th>
+                            <th scope="col" class="w-fix-team">Local</th>
+                            <th scope="col" class="w-fix-res">Resultado</th>
+                            <th scope="col" class="w-fix-team">Visitante</th>
+                            <th scope="col" class="w-fix-date">Fecha</th>
+                            <th scope="col" class="w-fix-state">Estado</th>
+                            <th scope="col" class="w-fix-num"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpo-fixture-tabla"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h3 class="fs-4 fw-bold mb-3">Tabla General de Posiciones</h3>
+            <div class="table-responsive card p-3 rounded border">
+                <table class="table table-hover m-0 align-middle text-center text-secondary">
+                    <thead class="table-active text-uppercase text-muted">
+                        <tr>
+                            <th scope="col" class="w-fix-num">#</th>
+                            <th scope="col" class="w-fix-team">EQUIPO</th>
+                            <th scope="col" class="w-stats-stat">PJ</th>
+                            <th scope="col" class="w-stats-stat">G</th>
+                            <th scope="col" class="w-stats-stat">E</th>
+                            <th scope="col" class="w-stats-stat">P</th>
+                            <th scope="col" class="w-stats-stat">GF</th>
+                            <th scope="col" class="w-stats-stat">GC</th>
+                            <th scope="col" class="w-stats-stat">DG</th>
+                            <th scope="col" class="text-primary fw-bold w-stats-pts">PTS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpo-tabla-posiciones"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</body>
+</html>
